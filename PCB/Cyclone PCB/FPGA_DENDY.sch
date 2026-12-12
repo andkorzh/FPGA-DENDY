@@ -6,7 +6,7 @@
 <setting alwaysvectorfont="no"/>
 <setting verticaltext="up"/>
 </settings>
-<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="yes" altdistance="0.01" altunitdist="inch" altunit="inch"/>
 <layers>
 <layer number="1" name="Top" color="4" fill="1" visible="no" active="no"/>
 <layer number="2" name="Route2" color="1" fill="3" visible="no" active="no"/>
@@ -30266,6 +30266,7 @@ the respective device descriptions.&lt;p&gt;
 <part name="U3" library="SN74LVC8T245" deviceset="SN74LVC8T245" device="" value="SN74LVC8T245"/>
 <part name="RN14" library="resistor-dil" library_urn="urn:adsk.eagle:library:342" deviceset="4R-N" device="0603-ARC" package3d_urn="urn:adsk.eagle:package:24926/1" value="10k"/>
 <part name="D3" library="diode" library_urn="urn:adsk.eagle:library:210" deviceset="DIODE-" device="DO214AA" package3d_urn="urn:adsk.eagle:package:43433/2" value="1N4148"/>
+<part name="GND114" library="supply1" library_urn="urn:adsk.eagle:library:371" deviceset="GND" device=""/>
 </parts>
 <sheets>
 <sheet>
@@ -30570,8 +30571,8 @@ the respective device descriptions.&lt;p&gt;
 <attribute name="NAME" x="-243.078" y="16.748" size="2.0828" layer="95" ratio="10" rot="SR0"/>
 <attribute name="VALUE" x="-257.81" y="13.526" size="2.0828" layer="96" ratio="10" rot="SR0"/>
 </instance>
-<instance part="GND8" gate="1" x="-269.24" y="-30.48" smashed="yes" rot="R270">
-<attribute name="VALUE" x="-271.78" y="-27.94" size="1.778" layer="96" rot="R270"/>
+<instance part="GND8" gate="1" x="-274.32" y="-30.48" smashed="yes" rot="R270">
+<attribute name="VALUE" x="-276.86" y="-27.94" size="1.778" layer="96" rot="R270"/>
 </instance>
 <instance part="GND10" gate="1" x="-274.32" y="68.58" smashed="yes" rot="R270">
 <attribute name="VALUE" x="-276.86" y="71.12" size="1.778" layer="96" rot="R270"/>
@@ -31745,6 +31746,9 @@ the respective device descriptions.&lt;p&gt;
 <attribute name="NAME" x="67.056" y="53.0606" size="1.778" layer="95"/>
 <attribute name="VALUE" x="64.262" y="50.5206" size="1.778" layer="96"/>
 </instance>
+<instance part="GND114" gate="1" x="-274.32" y="2.54" smashed="yes" rot="R270">
+<attribute name="VALUE" x="-276.86" y="5.08" size="1.778" layer="96" rot="R270"/>
+</instance>
 </instances>
 <busses>
 </busses>
@@ -31812,11 +31816,12 @@ the respective device descriptions.&lt;p&gt;
 <segment>
 <pinref part="GND8" gate="1" pin="GND"/>
 <pinref part="U5" gate="G$1" pin="2DIR"/>
-<wire x1="-266.7" y1="-30.48" x2="-259.08" y2="-30.48" width="0.1524" layer="91"/>
+<wire x1="-271.78" y1="-30.48" x2="-269.24" y2="-30.48" width="0.1524" layer="91"/>
 <pinref part="U5" gate="G$1" pin="2!OE"/>
-<wire x1="-259.08" y1="-27.94" x2="-266.7" y2="-27.94" width="0.1524" layer="91"/>
-<wire x1="-266.7" y1="-27.94" x2="-266.7" y2="-30.48" width="0.1524" layer="91"/>
-<junction x="-266.7" y="-30.48"/>
+<wire x1="-269.24" y1="-30.48" x2="-259.08" y2="-30.48" width="0.1524" layer="91"/>
+<wire x1="-259.08" y1="-27.94" x2="-269.24" y2="-27.94" width="0.1524" layer="91"/>
+<wire x1="-269.24" y1="-27.94" x2="-269.24" y2="-30.48" width="0.1524" layer="91"/>
+<junction x="-269.24" y="-30.48"/>
 </segment>
 <segment>
 <pinref part="GND11" gate="1" pin="GND"/>
@@ -32447,6 +32452,11 @@ the respective device descriptions.&lt;p&gt;
 <wire x1="-259.08" y1="208.28" x2="-264.16" y2="208.28" width="0.1524" layer="91"/>
 <pinref part="GND97" gate="1" pin="GND"/>
 <wire x1="-264.16" y1="208.28" x2="-264.16" y2="205.74" width="0.1524" layer="91"/>
+</segment>
+<segment>
+<pinref part="U5" gate="G$1" pin="1!OE"/>
+<pinref part="GND114" gate="1" pin="GND"/>
+<wire x1="-259.08" y1="2.54" x2="-271.78" y2="2.54" width="0.1524" layer="91"/>
 </segment>
 </net>
 <net name="TDI" class="0">
@@ -34910,11 +34920,6 @@ the respective device descriptions.&lt;p&gt;
 <wire x1="-259.08" y1="71.12" x2="-269.24" y2="71.12" width="0.1524" layer="91"/>
 <label x="-269.24" y="71.12" size="1.778" layer="95"/>
 <pinref part="U4" gate="G$1" pin="2!OE"/>
-</segment>
-<segment>
-<wire x1="-259.08" y1="2.54" x2="-269.24" y2="2.54" width="0.1524" layer="91"/>
-<label x="-269.24" y="2.54" size="1.778" layer="95"/>
-<pinref part="U5" gate="G$1" pin="1!OE"/>
 </segment>
 <segment>
 <wire x1="-20.32" y1="63.5" x2="-2.54" y2="63.5" width="0.1524" layer="91"/>
