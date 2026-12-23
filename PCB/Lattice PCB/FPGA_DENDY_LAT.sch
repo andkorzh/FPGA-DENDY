@@ -27687,8 +27687,8 @@ Source: http://www.diodes.com/datasheets/ds23001.pdf</description>
 <part name="RN3" library="resistor-dil" library_urn="urn:adsk.eagle:library:342" deviceset="4R-N" device="0603-ARC" package3d_urn="urn:adsk.eagle:package:24926/1" value="2k"/>
 <part name="RN4" library="resistor-dil" library_urn="urn:adsk.eagle:library:342" deviceset="4R-N" device="0603-ARC" package3d_urn="urn:adsk.eagle:package:24926/1" value="1k"/>
 <part name="RN5" library="resistor-dil" library_urn="urn:adsk.eagle:library:342" deviceset="4R-N" device="0603-ARC" package3d_urn="urn:adsk.eagle:package:24926/1" value="2k"/>
-<part name="R32" library="rcl" library_urn="urn:adsk.eagle:library:334" deviceset="R-EU_" device="R0805" package3d_urn="urn:adsk.eagle:package:23553/2" value="39k"/>
-<part name="R33" library="rcl" library_urn="urn:adsk.eagle:library:334" deviceset="R-EU_" device="R0805" package3d_urn="urn:adsk.eagle:package:23553/2" value="20k"/>
+<part name="R32" library="rcl" library_urn="urn:adsk.eagle:library:334" deviceset="R-EU_" device="R0805" package3d_urn="urn:adsk.eagle:package:23553/2" value="3k9"/>
+<part name="R33" library="rcl" library_urn="urn:adsk.eagle:library:334" deviceset="R-EU_" device="R0805" package3d_urn="urn:adsk.eagle:package:23553/2" value="2k"/>
 <part name="GND49" library="supply1" library_urn="urn:adsk.eagle:library:371" deviceset="GND" device=""/>
 <part name="JP7" library="jumper" library_urn="urn:adsk.eagle:library:252" deviceset="JP2W" device="" package3d_urn="urn:adsk.eagle:package:15456/1" value="CS/CO"/>
 <part name="RN15" library="resistor-dil" library_urn="urn:adsk.eagle:library:342" deviceset="4R-N" device="0603-ARC" package3d_urn="urn:adsk.eagle:package:24926/1" value="2k"/>
@@ -27725,6 +27725,9 @@ Source: http://www.diodes.com/datasheets/ds23001.pdf</description>
 <part name="U3" library="SN74LVC8T245" deviceset="SN74LVC8T245" device="" value="SN74LVC8T245"/>
 <part name="GND50" library="supply1" library_urn="urn:adsk.eagle:library:371" deviceset="GND" device=""/>
 <part name="GND76" library="supply1" library_urn="urn:adsk.eagle:library:371" deviceset="GND" device=""/>
+<part name="GND108" library="supply1" library_urn="urn:adsk.eagle:library:371" deviceset="GND" device=""/>
+<part name="C53" library="rcl_my" deviceset="C-EU" device="C0805" package3d_urn="urn:adsk.eagle:package:23617/2" value="22"/>
+<part name="JP10" library="jumper" library_urn="urn:adsk.eagle:library:252" deviceset="JP4QE" device="" package3d_urn="urn:adsk.eagle:package:15451/1" value="OUT_MODE"/>
 </parts>
 <sheets>
 <sheet>
@@ -29176,6 +29179,17 @@ Source: http://www.diodes.com/datasheets/ds23001.pdf</description>
 <instance part="GND76" gate="1" x="-200.66" y="-30.48" smashed="yes" rot="R270">
 <attribute name="VALUE" x="-203.2" y="-27.94" size="1.778" layer="96" rot="R270"/>
 </instance>
+<instance part="GND108" gate="1" x="220.98" y="187.96" smashed="yes">
+<attribute name="VALUE" x="218.44" y="185.42" size="1.778" layer="96"/>
+</instance>
+<instance part="C53" gate="G$1" x="220.98" y="198.12" smashed="yes">
+<attribute name="NAME" x="223.854" y="196.041" size="1.778" layer="95"/>
+<attribute name="VALUE" x="223.674" y="193.541" size="1.778" layer="96"/>
+</instance>
+<instance part="JP10" gate="-1" x="99.06" y="-142.24" smashed="yes" rot="R270">
+<attribute name="NAME" x="99.06" y="-140.97" size="1.778" layer="95"/>
+<attribute name="VALUE" x="104.902" y="-144.399" size="1.778" layer="96"/>
+</instance>
 </instances>
 <busses>
 </busses>
@@ -29764,6 +29778,10 @@ Source: http://www.diodes.com/datasheets/ds23001.pdf</description>
 <pinref part="U5" gate="G$1" pin="1!OE"/>
 <pinref part="GND76" gate="1" pin="GND"/>
 <wire x1="-180.34" y1="-30.48" x2="-198.12" y2="-30.48" width="0.1524" layer="91"/>
+</segment>
+<segment>
+<pinref part="GND108" gate="1" pin="GND"/>
+<pinref part="C53" gate="G$1" pin="2"/>
 </segment>
 </net>
 <net name="TDI" class="0">
@@ -33094,8 +33112,11 @@ Source: http://www.diodes.com/datasheets/ds23001.pdf</description>
 <pinref part="JP7" gate="1" pin="1"/>
 <wire x1="233.68" y1="182.88" x2="228.6" y2="182.88" width="0.1524" layer="91"/>
 <wire x1="228.6" y1="182.88" x2="228.6" y2="200.66" width="0.1524" layer="91"/>
-<wire x1="228.6" y1="200.66" x2="213.36" y2="200.66" width="0.1524" layer="91"/>
+<wire x1="228.6" y1="200.66" x2="220.98" y2="200.66" width="0.1524" layer="91"/>
 <junction x="213.36" y="200.66"/>
+<pinref part="C53" gate="G$1" pin="1"/>
+<wire x1="220.98" y1="200.66" x2="213.36" y2="200.66" width="0.1524" layer="91"/>
+<junction x="220.98" y="200.66"/>
 </segment>
 </net>
 <net name="N$8" class="0">
@@ -33310,6 +33331,25 @@ Source: http://www.diodes.com/datasheets/ds23001.pdf</description>
 <segment>
 <pinref part="C52" gate="G$1" pin="+"/>
 <pinref part="R53" gate="G$1" pin="2"/>
+</segment>
+</net>
+<net name="OUT_MODE" class="0">
+<segment>
+<wire x1="66.04" y1="7.62" x2="81.28" y2="7.62" width="0.1524" layer="91"/>
+<label x="67.564" y="7.62" size="1.778" layer="95"/>
+<pinref part="U1" gate="G$1" pin="IO65"/>
+</segment>
+<segment>
+<wire x1="78.74" y1="-142.24" x2="96.52" y2="-142.24" width="0.1524" layer="91"/>
+<label x="80.264" y="-142.24" size="1.778" layer="95"/>
+<pinref part="JP10" gate="-1" pin="1"/>
+</segment>
+</net>
+<net name="GND1" class="0">
+<segment>
+<wire x1="96.52" y1="-144.78" x2="91.44" y2="-144.78" width="0.1524" layer="91"/>
+<wire x1="91.44" y1="-144.78" x2="91.44" y2="-154.94" width="0.1524" layer="91"/>
+<pinref part="JP10" gate="-1" pin="2"/>
 </segment>
 </net>
 </nets>
